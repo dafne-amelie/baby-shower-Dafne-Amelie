@@ -126,4 +126,176 @@
     }
 
     .icono-tema {
-      font-size: 2.1
+      font-size: 2.1rem;
+      margin-bottom: 4px;
+      display: inline-block;
+      animation: flotar 3.2s ease-in-out infinite;
+    }
+
+    .titulo-evento {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.4rem;
+      letter-spacing: 3px;
+      color: var(--rosa-oscuro);
+      line-height: 1.05;
+      font-weight: 600;
+    }
+
+    .nombre-bebe {
+      font-family: 'Great Vibes', cursive;
+      font-size: 3.2rem;
+      color: var(--rosa-oscuro);
+      margin: 14px 0 10px;
+      font-weight: normal;
+      line-height: 1;
+      animation: flotar 4.5s ease-in-out infinite;
+    }
+
+    /* --- PORTADA CON SOBRE --- */
+    #portadaSobre {
+      position: fixed;
+      inset: 0;
+      background-color: var(--fondo);
+      background-image: radial-gradient(rgba(217, 167, 168, 0.35) 1px, transparent 1px);
+      background-size: 22px 22px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 15px;
+      z-index: 100;
+      transition: opacity 0.7s ease, visibility 0.7s ease;
+    }
+
+    #portadaSobre.oculto {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .para-invitado {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.35rem;
+      color: var(--rosa-oscuro);
+      margin-top: 10px;
+      letter-spacing: 0.5px;
+    }
+
+    .para-invitado strong {
+      font-family: 'Great Vibes', cursive;
+      font-size: 1.9rem;
+      font-weight: normal;
+      color: var(--dorado);
+      margin-left: 4px;
+    }
+
+    .sobre-wrap {
+      position: relative;
+      width: 260px;
+      height: 165px;
+      margin: 22px auto 10px;
+      background: var(--rosa-palo);
+      border-radius: 6px;
+      box-shadow: 0 12px 24px rgba(184, 124, 127, 0.28);
+      cursor: pointer;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      transition: transform 0.25s ease;
+    }
+
+    .sobre-wrap:hover { transform: scale(1.03); }
+
+    .solapa {
+      position: absolute;
+      top: 0;
+      left: 0;
+      border-left: 130px solid transparent;
+      border-right: 130px solid transparent;
+      border-top: 90px solid #c99294;
+      transform-origin: top;
+      transition: transform 0.6s ease;
+      z-index: 2;
+    }
+
+    .sobre-wrap.abierto .solapa {
+      transform: rotateX(180deg);
+    }
+
+    .sello-cera {
+      position: relative;
+      z-index: 3;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, var(--dorado-claro), var(--dorado));
+      color: #fff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Great Vibes', cursive;
+      font-size: 1.9rem;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.22);
+      border: 2px solid #f5dfc0;
+      animation: latido 2s ease-in-out infinite;
+    }
+
+    .texto-clic {
+      font-size: 0.72rem;
+      letter-spacing: 1.5px;
+      color: var(--rosa-oscuro);
+      text-transform: uppercase;
+      margin-top: 12px;
+      font-weight: 600;
+      animation: parpadeoSuave 2.2s ease-in-out infinite;
+    }
+
+    /* --- INVITACIÓN COMPLETA --- */
+    #contenido {
+      display: none;
+      width: 100%;
+      justify-content: center;
+    }
+
+    #contenido.visible {
+      display: flex;
+      animation: aparecer 0.9s ease forwards;
+    }
+
+    .btn-play {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--blanco);
+      border: 1.5px solid var(--dorado);
+      color: var(--dorado);
+      font-size: 1rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 5px;
+      transition: transform 0.2s;
+    }
+
+    .btn-play.reproduciendo {
+      animation: latido 1.6s ease-in-out infinite;
+    }
+
+    .label-play {
+      font-size: 0.65rem;
+      letter-spacing: 1.5px;
+      color: var(--dorado);
+      margin-bottom: 12px;
+    }
+
+    .seccion {
+      margin: 26px 0;
+      opacity: 0;
+    }
+
+    #contenido.visible .seccion {
+      animation: aparecer 0.8s ease forwards;
+    }
+
+    #contenido.visible .seccion:nth-of-type(1) { animation-delay: 0.2s; }
+    #contenido.visible .seccion:nth-of
